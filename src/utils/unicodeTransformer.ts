@@ -194,8 +194,10 @@ function zalgoText(text: string, intensity: 'low' | 'med' | 'high' = 'med'): str
 export interface UnicodeStyle {
   id: string;
   name: string;
+  nameEn?: string;
   category: 'Classique' | 'Fantaisie' | 'Symboles' | 'Transformations' | 'Modificateurs' | 'Effets Spéciaux' | 'Décorations';
   description: string;
+  descriptionEn?: string;
   example: string;
   transform: (text: string) => string;
 }
@@ -556,5 +558,85 @@ export const UNICODE_STYLES: UnicodeStyle[] = [
     description: 'Fleurs de scintillements étincelantes.',
     example: 'Nouveauté magique',
     transform: (text) => `✨ ${text} ✨`
+  },
+  {
+    id: 'sans_serif_normal',
+    name: 'Sans-Serif Épuré',
+    nameEn: 'Clean Sans-Serif',
+    category: 'Classique',
+    description: 'Style moderne et épuré avec des caractères sans empattement mathématiques.',
+    descriptionEn: 'Clean and modern style with mathematical sans-serif characters.',
+    example: 'Sans-Serif',
+    transform: (text) => text.split('').map(c => getUnicodeChar(c, 0x1D5A0, 0x1D5BA, 0x1D7E2)).join('')
+  },
+  {
+    id: 'enclosing_circle',
+    name: 'Enclos Circulaire',
+    nameEn: 'Enclosed Circle',
+    category: 'Symboles',
+    description: 'Chaque lettre est individuellement entourée d\'un fin cercle dynamique.',
+    descriptionEn: 'Each letter is individually surrounded by a thin dynamic circle.',
+    example: 'Cercle',
+    transform: (text) => applyCombiningMark(text, '\u20DD')
+  },
+  {
+    id: 'enclosing_square',
+    name: 'Enclos Carré',
+    nameEn: 'Enclosed Square',
+    category: 'Symboles',
+    description: 'Chaque lettre est individuellement enfermée dans un petit carré.',
+    descriptionEn: 'Each letter is individually enclosed in a small square.',
+    example: 'Carre',
+    transform: (text) => applyCombiningMark(text, '\u20DE')
+  },
+  {
+    id: 'enclosing_diamond',
+    name: 'Enclos Losange',
+    nameEn: 'Enclosed Diamond',
+    category: 'Symboles',
+    description: 'Chaque lettre est individuellement enveloppée dans un petit losange.',
+    descriptionEn: 'Each letter is individually enclosed in a small diamond.',
+    example: 'Losange',
+    transform: (text) => applyCombiningMark(text, '\u20DF')
+  },
+  {
+    id: 'tilde_overlay',
+    name: 'Tilde de Vague',
+    nameEn: 'Tilde Waves',
+    category: 'Modificateurs',
+    description: 'Ajoute une vaguelette tilde au-dessus de chaque lettre.',
+    descriptionEn: 'Adds a small tilde wave above each letter.',
+    example: 'Vaguelette',
+    transform: (text) => applyCombiningMark(text, '\u0303')
+  },
+  {
+    id: 'deco_cyber',
+    name: 'Éclair Cyber',
+    nameEn: 'Cyber Spark',
+    category: 'Décorations',
+    description: 'Entouré d\'éclairs électriques pour un style dynamique et futuriste.',
+    descriptionEn: 'Surrounded by lightning bolts for a dynamic and futuristic style.',
+    example: 'Futuriste',
+    transform: (text) => `⚡ ${text} ⚡`
+  },
+  {
+    id: 'deco_sakura',
+    name: 'Fleur de Sakura',
+    nameEn: 'Sakura Flower',
+    category: 'Décorations',
+    description: 'Décoré de douces fleurs de cerisier de chaque côté.',
+    descriptionEn: 'Decorated with sweet cherry blossom flowers on each side.',
+    example: 'Fleurs de Cerisier',
+    transform: (text) => `🌸 ${text} 🌸`
+  },
+  {
+    id: 'deco_diamond',
+    name: 'Diamant Astral',
+    nameEn: 'Astral Diamond',
+    category: 'Décorations',
+    description: 'Orné d\'élégants losanges d\'étoiles étincelantes.',
+    descriptionEn: 'Adorned with elegant sparkling diamond stars on each side.',
+    example: 'Magique',
+    transform: (text) => `✦ ${text} ✦`
   }
 ];
