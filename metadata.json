@@ -1,0 +1,6 @@
+{
+  "name": "Google Unicode",
+  "description": "Convertissez instantanément votre texte en plus de 30 styles Unicode uniques (Gras, Italique, Gothique, Bulles, Double-barré, et plus encore) pour vos réseaux sociaux et vos messages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
